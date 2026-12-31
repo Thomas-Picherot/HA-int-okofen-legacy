@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Chaudière Okofen",
+        "data": {
+          "host": "Adresse IP",
+          "username": "Utilisateur",
+          "password": "Mot de passe",
+          "sync_clock": "Recaler l'horloge de la chaudière"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Connexion ou lecture impossible"
+    },
+    "abort": {
+      "already_configured": "Chaudière déjà configurée"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "t_ext_mes": {
+        "name": "Température extérieure"
+      },
+      "capt_marche_mes": {
+        "name": "Capteur de mise en marche"
+      },
+      "t_ambiante_mes": {
+        "name": "Température ambiante"
+      },
+      "t_ambiante_cons": {
+        "name": "Consigne ambiante"
+      },
+      "mode": {
+        "name": "Mode"
+      },
+      "mode_chauffage": {
+        "name": "Mode chauffage"
+      },
+      "etat_chaud": {
+        "name": "État chaudière"
+      },
+      "t_chaudiere": {
+        "name": "Température chaudière"
+      },
+      "t_depart_mes": {
+        "name": "Température de départ"
+      },
+      "prog_hor_actif": {
+        "name": "Programme horaire actif"
+      },
+      "pompe": {
+        "name": "Pompe"
+      }
+    },
+    "select": {
+      "mode_chauffage": {
+        "name": "Mode chauffage"
+      }
+    }
+  }
+}
