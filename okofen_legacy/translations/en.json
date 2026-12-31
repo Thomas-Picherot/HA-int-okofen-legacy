@@ -5,6 +5,7 @@
         "title": "Chaudière Okofen",
         "data": {
           "host": "Adresse IP",
+          "port": "Port",          
           "username": "Utilisateur",
           "password": "Mot de passe",
           "sync_clock": "Recaler l'horloge de la chaudière"

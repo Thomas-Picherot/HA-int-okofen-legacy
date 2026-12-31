@@ -4,7 +4,7 @@ from __future__ import annotations
 import voluptuous as vol
 
 from homeassistant.config_entries import ConfigFlow
-from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
+from homeassistant.const import CONF_HOST, CONF_PORT, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
 
 from . import create_client
@@ -13,6 +13,7 @@ from .const import CONF_SYNC_CLOCK, DOMAIN, SENSORS
 
 SCHEMA = vol.Schema({
     vol.Required(CONF_HOST, default="192.168.1.140"): str,
+    vol.Required(CONF_PORT, default="80"): str,
     vol.Required(CONF_USERNAME): str,
     vol.Required(CONF_PASSWORD): TextSelector(
         TextSelectorConfig(type=TextSelectorType.PASSWORD)),

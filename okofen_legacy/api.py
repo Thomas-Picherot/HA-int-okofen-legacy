@@ -36,9 +36,9 @@ class OkofenClient:
     """La session doit utiliser CookieJar(unsafe=True) : l'hôte est une IP."""
 
     def __init__(self, session: aiohttp.ClientSession, host: str,
-                 username: str, password: str) -> None:
+                 port: str, username: str, password: str) -> None:
         self._session = session
-        self._base = f"http://{host}"
+        self._base = f"http://{host}:{port}"
         self._credentials = {"username": username, "password": password}
         self._logged_at: float | None = None
         self._lock = asyncio.Lock()

@@ -5,6 +5,7 @@ CONF_SYNC_CLOCK = "sync_clock"
 
 # clé -> (variable chaudière, est une température)
 # La clé reprend les identifiants de l'ancien script (sensor.okofen_<clé>).
+# le booléen indique si le catteur est une température, pour convertir en °C
 SENSORS: dict[str, tuple[str, bool]] = {
     "t_ext_mes": ("CAPPL:LOCAL.L_aussentemperatur_ist", True),
     "capt_marche_mes": ("CAPPL:LOCAL.L_ww[0].einschaltfuehler_ist", True),

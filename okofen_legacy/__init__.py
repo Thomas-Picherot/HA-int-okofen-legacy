@@ -4,7 +4,7 @@ from __future__ import annotations
 from aiohttp import CookieJar
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME, Platform
+from homeassistant.const import CONF_HOST, CONF_PORT, CONF_PASSWORD, CONF_USERNAME, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 
@@ -17,7 +17,7 @@ PLATFORMS = [Platform.SENSOR, Platform.SELECT]
 def create_client(hass: HomeAssistant, data: dict) -> OkofenClient:
     session = async_create_clientsession(
         hass, cookie_jar=CookieJar(unsafe=True, quote_cookie=False))
-    return OkofenClient(session, data[CONF_HOST], data[CONF_USERNAME], data[CONF_PASSWORD])
+    return OkofenClient(session, data[CONF_HOST], data[CONF_PORT], data[CONF_USERNAME], data[CONF_PASSWORD])
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
