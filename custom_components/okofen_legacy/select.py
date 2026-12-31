@@ -21,7 +21,7 @@ class HeatingModeSelect(CoordinatorEntity, SelectEntity):
     def __init__(self, coordinator, entry) -> None:
         super().__init__(coordinator)
         self._attr_unique_id = f"{entry.entry_id}_select_mode_chauffage"
-        self.entity_id = "select.okofen_mode_chauffage"
+        self.entity_id = "select.pellematic_mode_chauffage"
         self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, entry.entry_id)})
 
     @property

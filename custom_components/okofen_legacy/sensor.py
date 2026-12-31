@@ -21,7 +21,7 @@ class OkofenSensor(CoordinatorEntity, SensorEntity):
     def __init__(self, coordinator, entry, key: str, is_temp: bool) -> None:
         super().__init__(coordinator)
         self._key = key
-        self.entity_id = f"sensor.okofen_{key}"  # garde l'historique
+        self.entity_id = f"sensor.pellematic_{key}"  # garde l'historique
         self._attr_translation_key = key
         self._attr_unique_id = f"{entry.entry_id}_{key}"
         self._attr_device_info = DeviceInfo(

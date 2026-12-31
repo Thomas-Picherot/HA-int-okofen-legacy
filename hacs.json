@@ -1,0 +1,10 @@
+{
+  "name": "Okofen (ancienne interface web)",
+  "content_in_root": false,
+  "filename": "okofen_legacy",
+  "country": ["FR", "US"],
+  "domains": ["okofen_legacy"],
+  "homeassistant": "2026.12.1",
+  "render_readme": true,
+  "zip_release": false
+}
