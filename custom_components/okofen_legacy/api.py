@@ -39,7 +39,12 @@ class OkofenClient:
                  port: str, username: str, password: str) -> None:
         self._session = session
         self._base = f"http://{host}:{port}"
-        self._credentials = {"username": username, "password": password}
+        self._credentials = {
+            "username": username,
+            "password": password,
+            "language": "fr",
+            "submit": "Accès",
+        }
         self._logged_at: float | None = None
         self._lock = asyncio.Lock()
 
@@ -49,6 +54,7 @@ class OkofenClient:
         async with self._session.post(
             f"{self._base}/index.cgi", data=self._credentials,
             allow_redirects=False,
+            headers={"User-Agent": "Mozilla/5.0"},
         ) as resp:
             _LOGGER.debug(
                 "Réponse de connexion de %s : statut=%s, cookies=%s",
