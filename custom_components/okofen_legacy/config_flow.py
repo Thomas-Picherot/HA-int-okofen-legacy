@@ -1,6 +1,8 @@
 """Configuration depuis l'interface."""
 from __future__ import annotations
 
+import logging
+
 import voluptuous as vol
 
 from homeassistant.config_entries import ConfigFlow
@@ -10,6 +12,8 @@ from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, Tex
 from . import create_client
 from .api import OkofenError
 from .const import CONF_SYNC_CLOCK, DOMAIN, SENSORS
+
+_LOGGER = logging.getLogger(__name__)
 
 SCHEMA = vol.Schema({
     vol.Required(CONF_HOST, default="192.168.1.140"): str,
@@ -32,7 +36,14 @@ class OkofenConfigFlow(ConfigFlow, domain=DOMAIN):
             try:
                 await create_client(self.hass, user_input).read(
                     [var for var, _ in SENSORS.values()])
-            except OkofenError:
+            except OkofenError as err:
+                _LOGGER.debug(
+                    "Impossible de se connecter à la chaudière %s:%s : %s",
+                    user_input[CONF_HOST],
+                    user_input[CONF_PORT],
+                    err,
+                    exc_info=True,
+                )
                 errors["base"] = "cannot_connect"
             else:
                 return self.async_create_entry(title="Chaudière Okofen", data=user_input)

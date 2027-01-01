@@ -45,22 +45,32 @@ class OkofenClient:
 
     async def _login(self) -> None:
         self._session.cookie_jar.clear()
+        _LOGGER.debug("Tentative de connexion à %s/index.cgi", self._base)
         async with self._session.post(
             f"{self._base}/index.cgi", data=self._credentials,
             allow_redirects=False,
         ) as resp:
+            _LOGGER.debug(
+                "Réponse de connexion de %s : statut=%s, cookies=%s",
+                self._base,
+                resp.status,
+                len(resp.cookies),
+            )
             if resp.status >= 400 or not resp.cookies:
                 raise OkofenError("Connexion refusée par la chaudière")
         self._logged_at = time.monotonic()
 
     async def _post(self, query: str, payload: Any) -> str:
         # encoded=True conserve le %26 exactement comme le script bash
+        _LOGGER.debug("Requête vers %s/?%s", self._base, query)
         async with self._session.post(
             URL(f"{self._base}/?{query}", encoded=True),
             data=json.dumps(payload, separators=(",", ":")).encode(),
             headers={"Content-Type": "application/x-www-form-urlencoded",
                      "Accept-Language": "fr"},
         ) as resp:
+            _LOGGER.debug("Réponse de %s/?%s : statut=%s", self._base, query,
+                          resp.status)
             resp.raise_for_status()
             raw = await resp.read()
         try:
@@ -85,6 +95,13 @@ class OkofenClient:
                     return data
                 except (aiohttp.ClientError, TimeoutError, ValueError, OkofenError) as err:
                     self._logged_at = None  # reconnexion au prochain essai
+                    _LOGGER.debug(
+                        "Echec de la communication avec %s (tentative %s/2) : %s",
+                        self._base,
+                        attempt,
+                        err,
+                        exc_info=True,
+                    )
                     if attempt == 2:
                         raise OkofenError(str(err) or type(err).__name__) from err
 
