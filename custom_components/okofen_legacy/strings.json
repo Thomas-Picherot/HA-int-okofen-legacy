@@ -24,7 +24,7 @@
         "name": "Température extérieure"
       },
       "capt_marche_mes": {
-        "name": "Capteur de mise en marche"
+        "name": "Température eau chaude sanitaire"
       },
       "t_ambiante_mes": {
         "name": "Température ambiante"
