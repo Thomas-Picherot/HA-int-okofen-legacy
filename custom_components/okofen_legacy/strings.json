@@ -30,7 +30,7 @@
         "name": "Température ambiante"
       },
       "t_ambiante_cons": {
-        "name": "Consigne ambiante"
+        "name": "Consigne T° ambiante"
       },
       "mode": {
         "name": "Mode chaudière"
@@ -50,8 +50,8 @@
       "prog_hor_actif": {
         "name": "Programme horaire actif"
       },
-      "pompe": {
-        "name": "Pompe"
+      "pompe_circuit_chauffage_0": {
+        "name": "Pompe circuit de chauffage n°1"
       }
     },
     "select": {

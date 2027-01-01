@@ -31,33 +31,33 @@
         "name": "Température ambiante"
       },
       "t_ambiante_cons": {
-        "name": "Consigne ambiante"
+        "name": "Ambiant temp target"
       },
       "mode": {
-        "name": "Mode chaudière"
+        "name": "Boiler mode"
       },
       "mode_chauffage": {
-        "name": "Mode chauffage"
+        "name": "Heating Mode"
       },
       "etat_chaud": {
-        "name": "État chaudière"
+        "name": "Boiler status"
       },
       "t_chaudiere": {
-        "name": "Température chaudière"
+        "name": "Boiler temperature"
       },
       "t_depart_mes": {
-        "name": "Température de départ"
+        "name": "Supply temperature"
       },
       "prog_hor_actif": {
         "name": "Programme horaire actif"
       },
-      "pompe": {
-        "name": "Pompe"
+      "pompe_circuit_chauffage_0": {
+        "name": "Pompe circuit de chauffage n°1"
       }
     },
     "select": {
       "mode_chauffage": {
-        "name": "Mode chauffage"
+        "name": "Heating mode"
       }
     }
   }

@@ -17,5 +17,5 @@ SENSORS: dict[str, tuple[str, bool]] = {
     "t_chaudiere": ("CAPPL:FA[0].L_kesseltemperatur", True),
     "t_depart_mes": ("CAPPL:LOCAL.L_hk[0].vorlauftemp_ist", True),
     "prog_hor_actif": ("CAPPL:LOCAL.hk[0].aktives_zeitprogramm", False),
-    "pompe": ("CAPPL:LOCAL.L_hk[0].pumpe", False),
+    "pompe_circuit_chauffage_0": ("CAPPL:LOCAL.L_hk[0].pumpe", False),
 }
